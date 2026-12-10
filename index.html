@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>《手稳不稳》官方网站 - 风痕的工作室 | TapTap 即点即玩</title>
+  <meta name="description" content="《手稳不稳》是风痕的工作室打造的纯单机、0内购竖屏微挑战休闲H5游戏。14道生活微挑战、胆量塔心跳爬高，一键测出你的「手稳年龄」，前往 TapTap 即点即玩！" />
+  <meta name="theme-color" content="#15C5CE" />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+
+  <script>
+    // =========================================================================
+    // 【重要】请把下面引号里的链接替换成你在 TapTap REP 第3步生成的「监测链接」
+    // =========================================================================
+    const TAPTAP_TRACKING_URL = "https://tap.cn/UuZFSSEr";
+  </script>
+
+  <style>
+    :root {
+      --bg-cream: #FFFBF2;
+      --bg-warm: #FFF3D8;
+      --bg-card: #FFFFFF;
+      --ink: #231C33;
+      --ink-soft: #59506B;
+      --ink-muted: #7B728E;
+      --border-ink: #2B223D;
+      --border-subtle: #EDE1C8;
+      --taptap-teal: #15C5CE;
+      --taptap-mint: #00D9C5;
+      --taptap-dark: #0D9BA3;
+      --accent-orange: #FF8A2B;
+      --accent-yellow: #FFD24C;
+      --accent-red: #FF5A52;
+      --age-green: #1EA861;
+      --age-green-bg: #E8F8EF;
+      --shadow-card: 0 6px 0 rgba(35, 28, 51, 0.10);
+      --shadow-comic: 4px 4px 0 #2B223D;
+      --shadow-teal: 0 4px 0 #0D9BA3, 0 10px 22px rgba(21, 197, 206, 0.30);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --max-w: 1120px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(255, 210, 76, 0.24) 0%, transparent 36%),
+        radial-gradient(circle at 88% 14%, rgba(21, 197, 206, 0.16) 0%, transparent 38%),
+        radial-gradient(rgba(35, 28, 51, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ================= 顶部导航栏 ================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 251, 242, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 2px solid var(--border-ink);
+      box-shadow: 2px 2px 0 var(--border-ink);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      padding: 6px 2px;
+      position: relative;
+      transition: color 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--taptap-dark);
+    }
+
+    /* ================= TapTap 品牌主按钮 ================= */
+    .btn-taptap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      background: linear-gradient(135deg, var(--taptap-teal) 0%, var(--taptap-mint) 100%);
+      color: #FFFFFF;
+      font-weight: 800;
+      border: 2px solid var(--taptap-dark);
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-teal);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+      white-space: nowrap;
+      text-shadow: 0 1px 2px rgba(0, 82, 88, 0.25);
+    }
+
+    .btn-taptap:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 #0D9BA3, 0 14px 26px rgba(21, 197, 206, 0.36);
+      filter: brightness(1.03);
+    }
+
+    .btn-taptap:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #0D9BA3, 0 4px 10px rgba(21, 197, 206, 0.25);
+    }
+
+    .btn-taptap-sm {
+      font-size: 14px;
+      padding: 9px 18px;
+      box-shadow: 0 3px 0 #0D9BA3, 0 6px 14px rgba(21, 197, 206, 0.24);
+    }
+
+    .btn-taptap-lg {
+      font-size: 18px;
+      padding: 15px 30px;
+      letter-spacing: 0.02em;
+    }
+
+    .taptap-logo-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.24);
+      flex-shrink: 0;
+    }
+
+    /* ================= 适龄提示 8+ 标签 ================= */
+    .age-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--age-green-bg);
+      color: #137A45;
+      border: 1.5px solid #96DDB5;
+      border-radius: 12px;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .age-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--age-green);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 6px;
+      letter-spacing: 0.02em;
+    }
+
+    /* ================= Hero 首屏 ================= */
+    .hero {
+      padding: 44px 0 56px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.08fr);
+      align-items: center;
+      gap: 40px;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFF0C2;
+      color: #8A4B00;
+      border: 1.5px solid #F3CA6B;
+      border-radius: var(--radius-pill);
+      padding: 5px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hero-kicker-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--taptap-teal);
+    }
+
+    .hero-title-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: 50px;
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+    }
+
+    .hero-subtitle {
+      margin: 0 0 24px;
+      font-size: 18px;
+      color: var(--ink-soft);
+      font-weight: 500;
+      line-height: 1.65;
+    }
+
+    .hero-subtitle strong {
+      color: var(--ink);
+      background: linear-gradient(180deg, transparent 62%, rgba(255, 210, 76, 0.55) 62%);
+      padding: 0 2px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .hero-meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .meta-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      padding: 5px 12px;
+    }
+
+    .hero-media {
+      position: relative;
+    }
+
+    .hero-art-frame {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 3px solid var(--border-ink);
+      box-shadow: 8px 8px 0 var(--border-ink);
+      background: #FFF3D8;
+      aspect-ratio: 16 / 9;
+    }
+
+    .hero-art-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-float-chip {
+      position: absolute;
+      bottom: -14px;
+      right: 18px;
+      background: #FFFFFF;
+      border: 2px solid var(--border-ink);
+      box-shadow: 3px 3px 0 var(--border-ink);
+      border-radius: 14px;
+      padding: 7px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .hero-float-chip .dot-live {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--taptap-teal);
+      box-shadow: 0 0 0 3px rgba(21, 197, 206, 0.25);
+    }
+
+    /* ================= 通用分区标题 ================= */
+    .section {
+      padding: 56px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 38px;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--taptap-dark);
+      background: rgba(21, 197, 206, 0.12);
+      border-radius: var(--radius-pill);
+      padding: 4px 14px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      margin: 0 0 10px;
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .section-desc {
+      margin: 0;
+      font-size: 15px;
+      color: var(--ink-soft);
+    }
+
+    /* ================= 游戏特色三卡片 ================= */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 2.5px solid var(--border-ink);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-comic);
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.18s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .feature-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      border: 2px solid var(--border-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+    }
+
+    .fi-orange { background: #FFE6C2; color: #C25700; }
+    .fi-red    { background: #FFD8D6; color: #BD2B24; }
+    .fi-teal   { background: #D4F7F9; color: #0B7F86; }
+
+    .feature-card h3 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .feature-card p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink-soft);
+      line-height: 1.7;
+    }
+
+    .feature-tag {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--taptap-dark);
+    }
+
+    /* ================= 实机截图展示 ================= */
+    .screenshots-section {
+      background: linear-gradient(180deg, rgba(255, 243, 216, 0.55) 0%, rgba(255, 251, 242, 0.2) 100%);
+      border-top: 2px dashed var(--border-subtle);
+      border-bottom: 2px dashed var(--border-subtle);
+    }
+
+    .shots-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .shot-card {
+      background: #FFFFFF;
+      border: 2.5px solid var(--border-ink);
+      border-radius: 20px;
+      box-shadow: var(--shadow-comic);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .shot-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 6px 6px 0 var(--border-ink);
+    }
+
+    .shot-thumb-wrap {
+      position: relative;
+      aspect-ratio: 9 / 16;
+      background: #1B1528;
+      overflow: hidden;
+    }
+
+    .shot-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .shot-card:hover .shot-thumb-wrap img {
+      transform: scale(1.03);
+    }
+
+    .shot-zoom-hint {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(35, 28, 51, 0.78);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .shot-caption {
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #FFFFFF;
+      border-top: 2px solid var(--border-ink);
+    }
+
+    .shot-caption-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .shot-caption-idx {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink-muted);
+      background: #F4EFE4;
+      padding: 2px 8px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .mobile-swipe-hint {
+      display: none;
+      text-align: center;
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-top: 12px;
+      font-weight: 600;
+    }
+
+    /* ================= 玩法与开发说明 ================= */
+    .highlights-box {
+      background: #FFFFFF;
+      border: 2.5px solid var(--border-ink);
+      border-radius: 26px;
+      box-shadow: 6px 6px 0 var(--border-ink);
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      gap: 36px;
+      align-items: center;
+    }
+
+    .highlights-poster {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2.5px solid var(--border-ink);
+      box-shadow: 4px 4px 0 var(--border-ink);
+      aspect-ratio: 1 / 1;
+      background: #FFF3D8;
+    }
+
+    .highlights-poster img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .highlights-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .hl-item {
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .hl-item-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .hl-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--taptap-teal);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .hl-item h4 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .hl-item p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      line-height: 1.6;
+    }
+
+    /* ================= 底部 CTA 横幅 ================= */
+    .cta-banner {
+      background: linear-gradient(135deg, #231C33 0%, #34294D 100%);
+      color: #FFFFFF;
+      border: 3px solid var(--border-ink);
+      border-radius: 26px;
+      box-shadow: 6px 6px 0 var(--taptap-teal);
+      padding: 40px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .cta-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      max-width: 620px;
+    }
+
+    .cta-banner-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      border: 2.5px solid #FFFFFF;
+      flex-shrink: 0;
+      object-fit: cover;
+    }
+
+    .cta-banner h2 {
+      margin: 0 0 6px;
+      font-size: 26px;
+      font-weight: 900;
+      line-height: 1.25;
+    }
+
+    .cta-banner p {
+      margin: 0;
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.84);
+    }
+
+    /* ================= 页脚 ================= */
+    .site-footer {
+      margin-top: 36px;
+      border-top: 2px solid var(--border-subtle);
+      background: #FFF6E5;
+      padding: 36px 0 44px;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .footer-age {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: #137A45;
+    }
+
+    .footer-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .footer-taptap-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      color: var(--taptap-dark);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(21, 197, 206, 0.14);
+      border: 1.5px solid rgba(21, 197, 206, 0.45);
+      transition: background 0.15s ease;
+    }
+
+    .footer-taptap-link:hover {
+      background: rgba(21, 197, 206, 0.24);
+    }
+
+    /* ================= 手机端底部悬浮条 ================= */
+    .mobile-sticky-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 120;
+      background: rgba(255, 251, 242, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 2px solid var(--border-ink);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      box-shadow: 0 -6px 20px rgba(35, 28, 51, 0.10);
+    }
+
+    .mobile-sticky-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mobile-sticky-game {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .mobile-sticky-game img {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-ink);
+      flex-shrink: 0;
+    }
+
+    .mobile-sticky-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .mobile-sticky-tag {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ================= 截图灯箱 ================= */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(20, 16, 30, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-dialog {
+      position: relative;
+      max-width: 440px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .lightbox-img {
+      max-height: 78vh;
+      width: auto;
+      border-radius: 18px;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-caption {
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .lightbox-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lb-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      border-radius: var(--radius-pill);
+      padding: 8px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lb-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .lb-close {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ================= 响应式适配 ================= */
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .hero-media {
+        order: -1;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .highlights-box {
+        grid-template-columns: 1fr;
+        padding: 24px;
+      }
+
+      .highlights-poster {
+        max-width: 280px;
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .nav-inner {
+        height: 60px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .brand-icon {
+        width: 36px;
+        height: 36px;
+      }
+
+      .brand-title {
+        font-size: 16px;
+      }
+
+      .brand-sub {
+        font-size: 11px;
+        white-space: nowrap;
+      }
+
+      .brand-sub-extra {
+        display: none;
+      }
+
+      .nav-inner .btn-taptap-sm {
+        font-size: 12.5px;
+        padding: 7px 12px;
+        gap: 5px;
+      }
+
+      .nav-inner .taptap-logo-badge {
+        width: 18px;
+        height: 18px;
+      }
+
+      .hero {
+        padding: 18px 0 34px;
+      }
+
+      .hero-grid {
+        gap: 20px;
+      }
+
+      .hero-art-frame {
+        border-radius: 18px;
+        box-shadow: 5px 5px 0 var(--border-ink);
+      }
+
+      .hero-float-chip {
+        bottom: -10px;
+        right: 12px;
+        font-size: 11.5px;
+        padding: 5px 10px;
+      }
+
+      .hero-kicker {
+        font-size: 12px;
+        padding: 4px 11px;
+        margin-bottom: 10px;
+      }
+
+      .hero-title {
+        font-size: 34px;
+      }
+
+      .hero-subtitle {
+        font-size: 15px;
+        margin-bottom: 16px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .hero-actions .btn-taptap-lg {
+        width: 100%;
+        font-size: 16.5px;
+        padding: 13px 20px;
+      }
+
+      .hero-actions .age-badge {
+        justify-content: center;
+      }
+
+      .section {
+        padding: 38px 0;
+      }
+
+      .section-head {
+        margin-bottom: 24px;
+      }
+
+      .section-title {
+        font-size: 24px;
+      }
+
+      /* 移动端截图横向滑动卡片 */
+      .shots-grid {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 14px;
+        padding: 4px 2px 10px;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .shot-card {
+        flex: 0 0 70%;
+        max-width: 260px;
+        scroll-snap-align: start;
+      }
+
+      .mobile-swipe-hint {
+        display: block;
+      }
+
+      .highlights-list {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .cta-banner {
+        padding: 26px 20px;
+        gap: 18px;
+      }
+
+      .cta-banner-left {
+        gap: 14px;
+      }
+
+      .cta-banner-icon {
+        width: 56px;
+        height: 56px;
+      }
+
+      .cta-banner h2 {
+        font-size: 20px;
+      }
+
+      .cta-banner p {
+        font-size: 13.5px;
+      }
+
+      .cta-banner .btn-taptap-lg {
+        width: 100%;
+        font-size: 16px;
+        padding: 13px 20px;
+      }
+
+      .footer-right {
+        align-items: flex-start;
+      }
+
+      .site-footer {
+        padding-bottom: 100px;
+      }
+
+      .mobile-sticky-bar {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= 顶部导航栏 ================= -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="手稳不稳官方网站首页">
+        <img class="brand-icon" src="assets/icon.png" alt="《手稳不稳》游戏图标" width="44" height="44" />
+        <div class="brand-text">
+          <span class="brand-title">《手稳不稳》</span>
+          <span class="brand-sub">风痕的工作室<span class="brand-sub-extra"> · 官方主页</span></span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#features">游戏特色</a>
+        <a href="#screenshots">实机截图</a>
+        <a href="#highlights">玩法亮点</a>
+      </nav>
+
+      <a class="btn-taptap btn-taptap-sm" data-taptap-cta href="https://tap.cn/UuZFSSEr" target="_blank" rel="noopener noreferrer">
+        <span class="taptap-logo-badge" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+            <path d="M5 4.5L19.5 12L5 19.5V4.5Z" fill="#FFFFFF"/>
+          </svg>
+        </span>
+        <span>TapTap 下载 / 即点即玩</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ================= Hero 首屏 ================= -->
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-kicker">
+            <span class="hero-kicker-dot" aria-hidden="true"></span>
+            <span>TapTap 唯一官方入口 · H5 免安装秒开</span>
+          </div>
+
+          <div class="hero-title-row">
+            <h1 class="hero-title">《手稳不稳》</h1>
+          </div>
+
+          <p class="hero-subtitle">
+            纯单机 · 0内购 · 即点即玩，<strong>14道日常微挑战</strong>测出你的「手稳年龄」！
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn-taptap btn-taptap-lg" data-taptap-cta href="https://tap.cn/UuZFSSEr" target="_blank" rel="noopener noreferrer">
+              <span class="taptap-logo-badge" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <path d="M5 4.5L19.5 12L5 19.5V4.5Z" fill="#FFFFFF"/>
+                </svg>
+              </span>
+              <span>TapTap 下载 / 即点即玩</span>
+            </a>
+
+            <div class="age-badge" aria-label="适龄提示 8+">
+              <span class="age-pill">8+</span>
+              <span>适龄提示 · 8周岁及以上</span>
+            </div>
+          </div>
+
+          <div class="hero-meta-tags">
+            <span class="meta-tag">纯单机离线可玩</span>
+            <span class="meta-tag">0 内购无氪金</span>
+            <span class="meta-tag">竖屏单手解压</span>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-art-frame">
+            <img src="assets/hero-16x9.webp" alt="《手稳不稳》官方 16:9 宣传主图" width="1280" height="720" fetchpriority="high" />
+          </div>
+          <div class="hero-float-chip">
+            <span class="dot-live" aria-hidden="true"></span>
+            <span>14 道生活微挑战 · 手抖警告</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 游戏特色 ================= -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">CORE FEATURES</span>
+          <h2 class="section-title">屏住呼吸，一指见真章</h2>
+          <p class="section-desc">把生活里最让人手心冒汗的瞬间浓缩成几秒一局的轻快微挑战，随时随地测试你的稳定度极限。</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon fi-orange" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 11h1a3 3 0 0 1 0 6h-1"/>
+                <path d="M9 12v6"/>
+                <path d="M13 12v6"/>
+                <path d="M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 3 11 3s2 .5 3 .5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z"/>
+                <path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/>
+              </svg>
+            </div>
+            <h3>14 道生活微挑战</h3>
+            <p>倒啤酒刚好卡在杯口不溢泡、悬崖边缘一脚急刹、给气球打气停在爆裂前一毫、精准抓娃娃……14 种接地气又魔性的日常关卡轮番上阵，上手零门槛。</p>
+            <div class="feature-tag">轻快节奏 · 每局几秒就上头</div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon fi-red" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L4 7v10l8 5 8-5V7l-8-5z"/>
+                <path d="M12 22V12"/>
+                <path d="M12 12L4 7"/>
+                <path d="M12 12l8-5"/>
+              </svg>
+            </div>
+            <h3>胆量塔心跳爬高</h3>
+            <p>高风险高回报的连续爬塔模式！每一层都在收窄容错空间，越往上越让人心跳加速——是稳妥收手保住战绩，还是赌上定力继续冲顶？</p>
+            <div class="feature-tag">步步紧逼 · 挑战定力天花板</div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon fi-teal" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="16" rx="3"/>
+                <path d="M7 9h4"/>
+                <path d="M7 13h10"/>
+                <path d="M7 16h6"/>
+                <circle cx="16.5" cy="9" r="1.5"/>
+              </svg>
+            </div>
+            <h3>专属手稳年龄测试卡</h3>
+            <p>挑战结束后，系统会根据你的综合反应精度、稳度与胆量生成专属「手稳年龄」诊断结果卡，趣味称号与维度雷达一目了然，欢迎晒图一较高下。</p>
+            <div class="feature-tag">专属报告 · 测测你的手稳年龄</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 实机画面展示 ================= -->
+    <section class="section screenshots-section" id="screenshots">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">IN-GAME SCREENSHOTS</span>
+          <h2 class="section-title">游戏实机画面</h2>
+          <p class="section-desc">以下均为《手稳不稳》真实游戏内截屏，点击任意画面可放大查看细节。</p>
+        </div>
+
+        <div class="shots-grid" id="shotsGrid">
+          <figure class="shot-card" data-index="0" tabindex="0" role="button" aria-label="放大查看：首页主界面">
+            <div class="shot-thumb-wrap">
+              <img src="assets/shot-1-home.webp" alt="《手稳不稳》实机截图1：首页主界面" width="540" height="960" loading="lazy" />
+              <span class="shot-zoom-hint">点击放大</span>
+            </div>
+            <figcaption class="shot-caption">
+              <span class="shot-caption-title">清爽首页 · 即开即玩</span>
+              <span class="shot-caption-idx">01 / 06</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card" data-index="1" tabindex="0" role="button" aria-label="放大查看：倒啤酒实战">
+            <div class="shot-thumb-wrap">
+              <img src="assets/shot-2-beer.webp" alt="《手稳不稳》实机截图2：倒啤酒实战" width="540" height="960" loading="lazy" />
+              <span class="shot-zoom-hint">点击放大</span>
+            </div>
+            <figcaption class="shot-caption">
+              <span class="shot-caption-title">倒啤酒实战 · 稳住别溢</span>
+              <span class="shot-caption-idx">02 / 06</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card" data-index="2" tabindex="0" role="button" aria-label="放大查看：14道微挑战">
+            <div class="shot-thumb-wrap">
+              <img src="assets/shot-3-challenges.webp" alt="《手稳不稳》实机截图3：14道微挑战" width="540" height="960" loading="lazy" />
+              <span class="shot-zoom-hint">点击放大</span>
+            </div>
+            <figcaption class="shot-caption">
+              <span class="shot-caption-title">14 道微挑战 · 花样拉满</span>
+              <span class="shot-caption-idx">03 / 06</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card" data-index="3" tabindex="0" role="button" aria-label="放大查看：玩法大厅">
+            <div class="shot-thumb-wrap">
+              <img src="assets/shot-4-lobby.webp" alt="《手稳不稳》实机截图4：玩法大厅" width="540" height="960" loading="lazy" />
+              <span class="shot-zoom-hint">点击放大</span>
+            </div>
+            <figcaption class="shot-caption">
+              <span class="shot-caption-title">玩法大厅 · 自由选关</span>
+              <span class="shot-caption-idx">04 / 06</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card" data-index="4" tabindex="0" role="button" aria-label="放大查看：手稳年龄结果卡">
+            <div class="shot-thumb-wrap">
+              <img src="assets/shot-5-age-card.webp" alt="《手稳不稳》实机截图5：手稳年龄结果卡" width="540" height="960" loading="lazy" />
+              <span class="shot-zoom-hint">点击放大</span>
+            </div>
+            <figcaption class="shot-caption">
+              <span class="shot-caption-title">手稳年龄结果卡 · 趣味诊断</span>
+              <span class="shot-caption-idx">05 / 06</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card" data-index="5" tabindex="0" role="button" aria-label="放大查看：胆量塔">
+            <div class="shot-thumb-wrap">
+              <img src="assets/shot-6-tower.webp" alt="《手稳不稳》实机截图6：胆量塔" width="540" height="960" loading="lazy" />
+              <span class="shot-zoom-hint">点击放大</span>
+            </div>
+            <figcaption class="shot-caption">
+              <span class="shot-caption-title">胆量塔 · 心跳极限爬高</span>
+              <span class="shot-caption-idx">06 / 06</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <p class="mobile-swipe-hint">← 左右滑动浏览全部 6 张实机截图，点击可放大 →</p>
+      </div>
+    </section>
+
+    <!-- ================= 玩法亮点与开发说明 ================= -->
+    <section class="section" id="highlights">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">ABOUT THE GAME</span>
+          <h2 class="section-title">轻松纯粹的独立休闲体验</h2>
+          <p class="section-desc">由「风痕的工作室」倾力打造，专注把简单直接的快乐还给每一位玩家。</p>
+        </div>
+
+        <div class="highlights-box">
+          <div class="highlights-poster">
+            <img src="assets/promo-1x1.webp" alt="《手稳不稳》官方 1:1 宣传图" width="640" height="640" loading="lazy" />
+          </div>
+
+          <div class="highlights-list">
+            <div class="hl-item">
+              <div class="hl-item-head">
+                <span class="hl-num">01</span>
+                <h4>纯单机 · 随开随玩</h4>
+              </div>
+              <p>无需繁琐组队或漫长等待，在 TapTap 点击即刻开局，碎片时间也能收获完整一轮的紧张与解压。</p>
+            </div>
+
+            <div class="hl-item">
+              <div class="hl-item-head">
+                <span class="hl-num">02</span>
+                <h4>0 内购 · 无氪金焦虑</h4>
+              </div>
+              <p>没有数值碾压，也没有付费门槛。靠的完全是你当下的专注力、手感和一点点恰到好处的胆量。</p>
+            </div>
+
+            <div class="hl-item">
+              <div class="hl-item-head">
+                <span class="hl-num">03</span>
+                <h4>竖屏单手 · 丝滑解压</h4>
+              </div>
+              <p>专为 9:16 竖屏单手握持优化操作手感，一根大拇指就能精准控停，通勤、午休、睡前都能轻松畅玩。</p>
+            </div>
+
+            <div class="hl-item">
+              <div class="hl-item-head">
+                <span class="hl-num">04</span>
+                <h4>持续更新 · 听取反馈</h4>
+              </div>
+              <p>风痕的工作室将持续在 TapTap 社区倾听玩家建议，不断打磨物理手感并扩充更多脑洞微挑战。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 底部 CTA ================= -->
+    <section class="section" style="padding-top: 12px;">
+      <div class="container">
+        <div class="cta-banner">
+          <div class="cta-banner-left">
+            <img class="cta-banner-icon" src="assets/icon.png" alt="《手稳不稳》图标" width="72" height="72" loading="lazy" />
+            <div>
+              <h2>你的手到底稳不稳？现在就来测一测！</h2>
+              <p>前往 TapTap 官方页面，免安装即点即玩，开启你的 14 道微挑战。</p>
+            </div>
+          </div>
+
+          <a class="btn-taptap btn-taptap-lg" data-taptap-cta href="https://tap.cn/UuZFSSEr" target="_blank" rel="noopener noreferrer">
+            <span class="taptap-logo-badge" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path d="M5 4.5L19.5 12L5 19.5V4.5Z" fill="#FFFFFF"/>
+              </svg>
+            </span>
+            <span>TapTap 下载 / 即点即玩</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= 页脚 ================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-title">《手稳不稳》官方网站 · 风痕的工作室 出品</div>
+        <div class="footer-age">
+          <span class="age-pill">8+</span>
+          <span>适龄提示：本游戏适用于年满8周岁及以上的用户</span>
+        </div>
+        <div>TapTap App ID：1114964 · 本站仅提供 TapTap 官方正版游玩入口</div>
+      </div>
+
+      <div class="footer-right">
+        <a class="footer-taptap-link" data-taptap-cta href="https://tap.cn/UuZFSSEr" target="_blank" rel="noopener noreferrer">
+          前往 TapTap 游戏详情页 →
+        </a>
+        <div>© 风痕的工作室 保留所有权利</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= 手机端底部悬浮条 ================= -->
+  <div class="mobile-sticky-bar" aria-label="TapTap 快捷游玩入口">
+    <div class="mobile-sticky-inner">
+      <div class="mobile-sticky-game">
+        <img src="assets/icon.png" alt="《手稳不稳》" width="40" height="40" />
+        <div>
+          <div class="mobile-sticky-name">《手稳不稳》</div>
+          <div class="mobile-sticky-tag">纯单机 · 0内购 · 8+</div>
+        </div>
+      </div>
+      <a class="btn-taptap btn-taptap-sm" data-taptap-cta href="https://tap.cn/UuZFSSEr" target="_blank" rel="noopener noreferrer">
+        TapTap 下载 / 即点即玩
+      </a>
+    </div>
+  </div>
+
+  <!-- ================= 截图放大灯箱 ================= -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="实机截图大图预览">
+    <button class="lb-close" id="lbClose" type="button" aria-label="关闭预览">×</button>
+    <div class="lightbox-dialog">
+      <img class="lightbox-img" id="lbImg" src="" alt="" />
+      <div class="lightbox-caption" id="lbCaption"></div>
+      <div class="lightbox-controls">
+        <button class="lb-btn" id="lbPrev" type="button">← 上一张</button>
+        <button class="lb-btn" id="lbNext" type="button">下一张 →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // 1. 全站同步 TapTap 监测链接（修改顶部 TAPTAP_TRACKING_URL 即可一处生效全站）
+      var trackingUrl = (typeof TAPTAP_TRACKING_URL === "string" && TAPTAP_TRACKING_URL.trim())
+        ? TAPTAP_TRACKING_URL.trim()
+        : "https://tap.cn/UuZFSSEr";
+
+      var ctaLinks = document.querySelectorAll("[data-taptap-cta]");
+      for (var i = 0; i < ctaLinks.length; i++) {
+        ctaLinks[i].setAttribute("href", trackingUrl);
+        ctaLinks[i].setAttribute("target", "_blank");
+        ctaLinks[i].setAttribute("rel", "noopener noreferrer");
+      }
+
+      // 2. 实机截图灯箱交互
+      var shots = [
+        { src: "assets/shot-1-home.webp", title: "01 / 06 · 清爽首页 · 即开即玩" },
+        { src: "assets/shot-2-beer.webp", title: "02 / 06 · 倒啤酒实战 · 稳住别溢" },
+        { src: "assets/shot-3-challenges.webp", title: "03 / 06 · 14 道微挑战 · 花样拉满" },
+        { src: "assets/shot-4-lobby.webp", title: "04 / 06 · 玩法大厅 · 自由选关" },
+        { src: "assets/shot-5-age-card.webp", title: "05 / 06 · 手稳年龄结果卡 · 趣味诊断" },
+        { src: "assets/shot-6-tower.webp", title: "06 / 06 · 胆量塔 · 心跳极限爬高" }
+      ];
+
+      var lightbox = document.getElementById("lightbox");
+      var lbImg = document.getElementById("lbImg");
+      var lbCaption = document.getElementById("lbCaption");
+      var lbClose = document.getElementById("lbClose");
+      var lbPrev = document.getElementById("lbPrev");
+      var lbNext = document.getElementById("lbNext");
+      var currentIdx = 0;
+
+      function openLightbox(idx) {
+        currentIdx = (idx + shots.length) % shots.length;
+        lbImg.src = shots[currentIdx].src;
+        lbImg.alt = shots[currentIdx].title;
+        lbCaption.textContent = shots[currentIdx].title;
+        lightbox.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      var cards = document.querySelectorAll(".shot-card");
+      for (var j = 0; j < cards.length; j++) {
+        (function (card) {
+          var idx = parseInt(card.getAttribute("data-index"), 10) || 0;
+          card.addEventListener("click", function () { openLightbox(idx); });
+          card.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openLightbox(idx);
+            }
+          });
+        })(cards[j]);
+      }
+
+      lbClose.addEventListener("click", closeLightbox);
+      lbPrev.addEventListener("click", function () { openLightbox(currentIdx - 1); });
+      lbNext.addEventListener("click", function () { openLightbox(currentIdx + 1); });
+      lightbox.addEventListener("click", function (e) {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (!lightbox.classList.contains("open")) return;
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowLeft") openLightbox(currentIdx - 1);
+        if (e.key === "ArrowRight") openLightbox(currentIdx + 1);
+      });
+    })();
+  </script>
+</body>
+</html>
